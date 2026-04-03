@@ -113,9 +113,9 @@ body {
 .btn-logout {
   padding: 8px 16px;
   background: transparent;
-  border: 1px solid var(--border-default);
+  border: 1px solid #EF4444;
   border-radius: var(--radius-pill);
-  color: var(--text-secondary);
+  color: #EF4444;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -123,9 +123,8 @@ body {
 }
 
 .btn-logout:hover {
-  background: var(--bg-card);
-  color: var(--text-primary);
-  border-color: var(--border-active);
+  background: #EF4444;
+  color: #FFFFFF;
 }
 
 /* ── Main Content ── */
@@ -437,8 +436,8 @@ body {
   letter-spacing: -0.02em;
 }
 
-.tx-amount.income { color: var(--text-primary); }
-.tx-amount.expense { color: var(--text-primary); }
+.tx-amount.income { color: #10B981; }
+.tx-amount.expense { color: #EF4444; }
 
 .tx-delete {
   padding: 8px;

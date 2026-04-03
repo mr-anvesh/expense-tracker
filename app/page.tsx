@@ -41,7 +41,6 @@ export default function HomePage() {
 
   // Auth state
   const [authenticated, setAuthenticated] = useState<boolean>(false);
-  const [username, setUsername] = useState<string>("");
 
   // Data state
   const [dashboard, setDashboard] = useState<DashboardSummary | null>(null);
@@ -62,14 +61,6 @@ export default function HomePage() {
       return;
     }
     const userStr = localStorage.getItem("user");
-    if (userStr) {
-      try {
-        const user = JSON.parse(userStr) as { username: string };
-        setUsername(user.username);
-      } catch {
-        // ignore parse errors
-      }
-    }
     setAuthenticated(true);
   }, [router]);
 
@@ -166,7 +157,6 @@ export default function HomePage() {
       <header className="app-header-minimal">
         <span className="header-title-minimal">FinanceTracker</span>
         <div className="header-right">
-          <span className="user-greeting">Hi {username}</span>
           <button className="btn-logout" onClick={handleLogout}>
             Logout
           </button>
