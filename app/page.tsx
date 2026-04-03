@@ -162,46 +162,11 @@ export default function HomePage() {
 
   return (
     <div className="app-shell">
-      {/* ── Top Navigation ── */}
-      <header className="app-header">
-        <div className="header-left">
-          <div className="header-logo">
-            <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-              <rect width="48" height="48" rx="12" fill="url(#hGrad)" />
-              <path d="M24 12v24M16 20h16M16 28h16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-              <defs>
-                <linearGradient id="hGrad" x1="0" y1="0" x2="48" y2="48">
-                  <stop stopColor="#10b981" />
-                  <stop offset="1" stopColor="#059669" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <span className="header-title">FinanceTracker</span>
-          </div>
-          <nav className="header-nav">
-            <button
-              className={`nav-btn ${view === "dashboard" ? "active" : ""}`}
-              onClick={() => setView("dashboard")}
-            >
-              Dashboard
-            </button>
-            <button
-              className={`nav-btn ${view === "transactions" ? "active" : ""}`}
-              onClick={() => setView("transactions")}
-            >
-              Transactions
-            </button>
-          </nav>
-        </div>
+      {/* ── Minimal Header ── */}
+      <header className="app-header-minimal">
+        <span className="header-title-minimal">FinanceTracker</span>
         <div className="header-right">
-          <span className="user-greeting">Hi, {username}</span>
-          <button className="btn-add" onClick={() => setShowForm(true)}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
-            Add
-          </button>
+          <span className="user-greeting">Hi {username}</span>
           <button className="btn-logout" onClick={handleLogout}>
             Logout
           </button>
@@ -252,6 +217,40 @@ export default function HomePage() {
           onClose={() => setShowForm(false)}
         />
       )}
+
+      {/* ── Floating Bottom Navbar ── */}
+      <div className="bottom-nav-container">
+        <nav className="bottom-nav-pill">
+          <button
+            className={`nav-item ${view === "dashboard" ? "active" : ""}`}
+            onClick={() => setView("dashboard")}
+          >
+            <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span className="nav-label">Home</span>
+          </button>
+
+          <div className="btn-add-elevated-wrapper">
+            <button className="btn-add-elevated" onClick={() => setShowForm(true)}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+          </div>
+
+          <button
+            className={`nav-item ${view === "transactions" ? "active" : ""}`}
+            onClick={() => setView("transactions")}
+          >
+            <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span className="nav-label">Ledger</span>
+          </button>
+        </nav>
+      </div>
     </div>
   );
 }
