@@ -96,7 +96,7 @@ export default function TimelineChart({ data }: TimelineChartProps) {
               tick={{ fill: "#94a3b8", fontSize: 12 }}
               tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
             />
-            <Tooltip content={<CustomTooltip />} />
+            <Tooltip content={<CustomTooltip />} cursor={{ fill: 'transparent' }} />
             <Legend
               iconType="circle"
               iconSize={8}
@@ -107,6 +107,7 @@ export default function TimelineChart({ data }: TimelineChartProps) {
               fill="#10b981"
               radius={[4, 4, 0, 0]}
               animationDuration={800}
+              activeBar={false}
             />
             <Bar
               dataKey="expense"
@@ -114,6 +115,7 @@ export default function TimelineChart({ data }: TimelineChartProps) {
               radius={[4, 4, 0, 0]}
               animationDuration={800}
               animationBegin={200}
+              activeBar={false}
             />
           </BarChart>
         </ResponsiveContainer>

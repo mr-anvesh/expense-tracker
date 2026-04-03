@@ -269,8 +269,8 @@ body {
 }
 
 .hero-filter-wrapper .filter-toggle {
-  background: var(--bg-secondary);
-  border: none;
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 0, 0, 0.15);
   font-size: 13px;
   padding: 8px 14px;
 }
@@ -410,13 +410,14 @@ body {
   width: 100%;
 }
 
-/* Recharts overrides */
-.recharts-sector:focus,
-.recharts-surface:focus,
-.recharts-pie:focus,
-.recharts-rectangle:focus,
-.recharts-bar:focus {
+/* Recharts overrides — kill every focus outline inside charts */
+.recharts-wrapper,
+.recharts-wrapper *,
+.recharts-wrapper *:focus,
+.recharts-wrapper *:focus-visible {
   outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
 }
 .recharts-legend-item-text {
   color: var(--text-secondary) !important;
@@ -549,7 +550,7 @@ body {
   gap: 8px;
   padding: 10px 16px;
   background: var(--bg-card);
-  border: 1px solid var(--border-default);
+  border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: var(--radius-pill);
   color: var(--text-primary);
   font-size: 13px;
@@ -724,6 +725,14 @@ body {
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
+.toggle-btn.active.income {
+  color: #10B981;
+}
+
+.toggle-btn.active.expense {
+  color: #EF4444;
+}
+
 .form-group {
   margin-bottom: 20px;
 }
@@ -771,4 +780,12 @@ body {
 
 .btn-primary:active {
   transform: scale(0.98);
+}
+
+.btn-primary.income {
+  background: #10B981;
+}
+
+.btn-primary.expense {
+  background: #EF4444;
 }

@@ -165,7 +165,7 @@ export default function TransactionForm({
             />
           </div>
 
-          <button type="submit" className="btn-primary" disabled={loading}>
+          <button type="submit" className={`btn-primary ${type}`} disabled={loading}>
             {loading ? (
               <span className="btn-loading">
                 <span className="spinner" /> Adding...
