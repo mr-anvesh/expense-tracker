@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import SummaryCards from "@/components/Dashboard/SummaryCards";
-import CategoryChart from "@/components/Dashboard/CategoryChart";
+import HeroSection from "@/components/Dashboard/HeroSection";
 import TimelineChart from "@/components/Dashboard/TimelineChart";
 import TransactionList from "@/components/Transactions/TransactionList";
 import TransactionForm from "@/components/Transactions/TransactionForm";
@@ -165,18 +164,15 @@ export default function HomePage() {
 
       {/* ── Main Content ── */}
       <main className="app-main">
-        {/* Shared filter bar */}
-        <FilterBar
-          categories={categories}
-          onFilterChange={setFilters}
-          currentFilters={filters}
-        />
-
         {view === "dashboard" ? (
           <div className="dashboard-view">
-            <SummaryCards data={dashboard} />
+            <HeroSection
+              data={dashboard}
+              categories={categories}
+              filters={filters}
+              onFilterChange={setFilters}
+            />
             <div className="charts-grid">
-              <CategoryChart data={dashboard?.categoryBreakdown ?? []} />
               <TimelineChart data={dashboard?.timeline ?? []} />
             </div>
             <div className="recent-section">
@@ -190,6 +186,11 @@ export default function HomePage() {
           </div>
         ) : (
           <div className="transactions-view">
+            <FilterBar
+              categories={categories}
+              onFilterChange={setFilters}
+              currentFilters={filters}
+            />
             <TransactionList
               transactions={transactions}
               onDelete={handleDeleteTransaction}

@@ -35,7 +35,10 @@ export default function FilterBar({
     });
   };
 
+  const [activePreset, setActivePreset] = useState<string>("");
+
   const handlePreset = (preset: string) => {
+    setActivePreset(preset);
     const now = new Date();
     const to = now.toISOString().split("T")[0];
     let from: string;
@@ -102,16 +105,16 @@ export default function FilterBar({
           <div className="filter-group">
             <label>Quick Range</label>
             <div className="preset-buttons">
-              <button className="preset-btn" onClick={() => handlePreset("7d")}>
+              <button className={`preset-btn ${activePreset === "7d" ? "active" : ""}`} onClick={() => handlePreset("7d")}>
                 Last 7 days
               </button>
-              <button className="preset-btn" onClick={() => handlePreset("30d")}>
+              <button className={`preset-btn ${activePreset === "30d" ? "active" : ""}`} onClick={() => handlePreset("30d")}>
                 Last 30 days
               </button>
-              <button className="preset-btn" onClick={() => handlePreset("90d")}>
+              <button className={`preset-btn ${activePreset === "90d" ? "active" : ""}`} onClick={() => handlePreset("90d")}>
                 Last 90 days
               </button>
-              <button className="preset-btn" onClick={() => handlePreset("all")}>
+              <button className={`preset-btn ${activePreset === "all" ? "active" : ""}`} onClick={() => handlePreset("all")}>
                 All time
               </button>
             </div>
