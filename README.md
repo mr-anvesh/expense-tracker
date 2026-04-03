@@ -284,18 +284,6 @@ All protected endpoints require: `Authorization: Bearer <JWT token>`. A `401` re
 
 ---
 
-## ⚠️ Known Limitations & Future Improvements
-
-1. **No refresh tokens** — JWT expires after 7 days with no silent renewal
-2. **localStorage for tokens** — HttpOnly cookies would be more secure against XSS
-3. **No edit transaction** — only add/delete is implemented (update could be added)
-4. **No pagination** — transaction list loads all results (should paginate for large datasets)
-5. **No RLS policies** — security relies on application-level checks, not Supabase RLS
-6. **No unit tests** — controllers and models should have test coverage
-7. **Demo user hash** — the seed SQL contains a pre-computed bcrypt hash that may not match across all environments; register a fresh user if login fails
-
----
-
 ## 📄 License
 
 This project is for educational and assessment purposes.
